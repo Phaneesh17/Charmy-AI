@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Charmy - AI Assistant</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #58a6ff;
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 80%;
+      max-width: 700px;
+      height: 120px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      background-color: #161b22;
+      color: #f0f6fc;
+      margin-bottom: 15px;
+      resize: vertical;
+    }
+
+    button {
+      background-color: #238636;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2ea043;
+    }
+
+    .response {
+      margin-top: 20px;
+      background: #1e232a;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 700px;
+      white-space: pre-wrap;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Charmy — Your AI Assistant</h1>
+  <textarea id="prompt" placeholder="Ask Charmy anything..."></textarea><br>
+  <button onclick="sendPrompt()">Ask Charmy</button>
+  <div id="reply" class="response"></div>
+
+  <script>
+    async function sendPrompt() {
+      const prompt = document.getElementById("prompt").value;
+      const responseBox = document.getElementById("reply");
+      responseBox.innerText = "Charmy is thinking...";
+
+      try {
+        const response = await fetch("/api", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt })
+        });
+
+        const data = await response.json();
+        responseBox.innerText = data.reply;
+      } catch (error) {
+        responseBox.innerText = "Error: " + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
